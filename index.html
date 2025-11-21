@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Заметки</title>
+  <style>
+    body { font-family: sans-serif; background: #f8f9fa; }
+    .container { width: 500px; margin: 40px auto; }
+    #notesList .note { background: #fff; border-radius: 7px; margin-bottom: 10px; padding: 20px; box-shadow: 0 2px 10px #cfd8dc40;}
+    .note-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .note-title { font-weight: bold; font-size: 18px; }
+    .tag { background: #f2f3f7; border-radius: 3px; padding: 2px 6px; font-size: 14px; margin-left: 10px;}
+    .note-date { font-size: 13px; color: #777; }
+    .note-btns { margin-top: 10px;}
+    .note-btns button { margin-right: 8px;}
+    #noteModal { position: fixed; left: 0; top:0; right:0; bottom:0; background: #0004; display: none; align-items: center; justify-content: center;}
+    .modal-content { background: #fff; border-radius: 8px; padding: 24px; width: 320px;}
+    .modal-content label { display:block; margin: 10px 0 3px;}
+    .modal-content input, .modal-content select { width: 100%; padding: 8px; margin-bottom:12px;}
+    .modal-actions { display: flex; justify-content: flex-end;}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Мои заметки</h2>
+    <button id="addNoteBtn">Добавить заметку</button>
+    <div id="notesList"></div>
+  </div>
+
+  <!-- Модальное окно -->
+  <div id="noteModal">
+    <div class="modal-content">
+      <h3 id="modalTitle">Новая заметка</h3>
+      <label>Текст</label>
+      <input id="noteText" placeholder="Введите текст...">
+      <label>Тег</label>
+      <select id="noteTag">
+        <option>Идеи</option>
+        <option>Работа</option>
+        <option>Учёба</option>
+        <option>Личное</option>
+      </select>
+      <div class="modal-actions">
+        <button id="saveNoteBtn">Сохранить</button>
+        <button id="closeModalBtn">Отмена</button>
+        <button id="deleteNoteBtn" style="display:none;color:red">Удалить</button>
+      </div>
+    </div>
+  </div>
